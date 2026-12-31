@@ -1,1 +1,4128 @@
-<h1> hello from bmc and subject from dmp........ hello arme parfum </h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ARMÉ PARFUM | Luxury Fragrances Nepal</title>
+
+  <meta name="description"
+        content="Discover luxury perfumes, fragrance notes and signature scents at ARMÉ PARFUM Nepal.">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    /* =========================================
+       01. CSS VARIABLES
+    ========================================= */
+
+    :root {
+      --black: #100d0d;
+      --dark: #181313;
+      --dark-light: #211919;
+      --card: #251c1c;
+
+      --gold: #d6b37a;
+      --gold-light: #f3dca7;
+      --gold-dark: #9b7442;
+
+      --white: #ffffff;
+      --cream: #f7efe2;
+      --muted: #b8a99d;
+
+      --border: rgba(214,179,122,0.22);
+
+      --shadow:
+        0 15px 40px rgba(0,0,0,0.35);
+
+      --transition:
+        all 0.35s ease;
+
+      --radius: 16px;
+
+      --max-width: 1400px;
+    }
+
+    /* =========================================
+       02. GLOBAL RESET
+    ========================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: "Montserrat", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+      border-radius: 20px;
+    }
+
+    /* =========================================
+       03. REUSABLE CLASSES
+    ========================================= */
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-family: "Cinzel", serif;
+      font-size: clamp(30px, 5vw, 52px);
+      text-align: center;
+      color: var(--gold-light);
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      text-align: center;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 45px;
+      line-height: 1.8;
+    }
+
+    .gold-text {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 700;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .btn-small {
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+
+    /* =========================================
+       04. ANNOUNCEMENT BAR
+    ========================================= */
+
+    .announcement {
+      background: var(--gold);
+      color: var(--black);
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* =========================================
+       05. NAVIGATION
+    ========================================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(16,13,13,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+    }
+
+    .navbar {
+      min-height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      width: 190px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 10px;
+      border-radius: 5px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .icon-button:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--gold);
+      color: var(--black);
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* =========================================
+       06. HERO SECTION
+    ========================================= */
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(16,13,13,0.98),
+          rgba(16,13,13,0.65),
+          rgba(16,13,13,0.20)
+        ),
+        url("https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1900&q=85")
+        center / cover;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      padding: 90px 0;
+    }
+
+    .hero-label {
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(45px, 7vw, 95px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 580px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    /* =========================================
+       07. BRAND FEATURES
+    ========================================= */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 35px 0;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    .feature:last-child {
+      border-right: none;
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-family: "Cinzel", serif;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================================
+       08. SEARCH AND FILTER
+    ========================================= */
+
+    .shop-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .control {
+      width: 100%;
+      background: var(--dark-light);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 15px;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .control:focus {
+      border-color: var(--gold);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 30px;
+      transition: var(--transition);
+      font-size: 12px;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    /* =========================================
+       09. PRODUCT CARDS
+    ========================================= */
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .product-image {
+      height: 300px;
+      overflow: hidden;
+      background: #332720;
+    }
+
+    .product-image img {
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.08);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--gold);
+      font-size: 20px;
+      z-index: 2;
+    }
+
+    .wishlist-btn.active {
+      color: #ff687d;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-category {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-family: "Cinzel", serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .product-notes {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      min-height: 42px;
+    }
+
+    .product-rating {
+      color: var(--gold);
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .product-price {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .old-price {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: line-through;
+      margin-left: 8px;
+      font-weight: normal;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .product-actions .btn {
+      flex: 1;
+    }
+
+    /* =========================================
+       10. FRAGRANCE NOTES
+    ========================================= */
+
+    .notes-section {
+      background: var(--dark);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .note-card {
+      background: var(--dark-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .note-card:hover {
+      border-color: var(--gold);
+      background: var(--card);
+      transform: translateY(-5px);
+    }
+
+    .note-icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .note-card h3 {
+      font-family: "Cinzel", serif;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .note-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* =========================================
+       11. FRAGRANCE PYRAMID
+    ========================================= */
+
+    .pyramid-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .pyramid-image {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pyramid-level {
+      padding: 25px;
+      text-align: center;
+      color: var(--black);
+      border-radius: 5px;
+    }
+
+    .top-note {
+      width: 40%;
+      background: #f6d9a4;
+    }
+
+    .heart-note {
+      width: 65%;
+      background: #d8b477;
+    }
+
+    .base-note {
+      width: 90%;
+      background: #a77b45;
+    }
+
+    .pyramid-content h3 {
+      color: var(--gold);
+      font-family: "Cinzel", serif;
+      margin: 20px 0 10px;
+    }
+
+    .pyramid-content p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       12. SPECIAL OFFER
+    ========================================= */
+
+    .offer {
+      min-height: 450px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(16,13,13,0.95),
+          rgba(16,13,13,0.45)
+        ),
+        url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1600&q=85")
+        center / cover;
+    }
+
+    .offer-content {
+      max-width: 600px;
+      padding: 60px 0;
+    }
+
+    .offer h2 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(35px, 6vw, 65px);
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .offer p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .time-box {
+      min-width: 70px;
+      text-align: center;
+      border: 1px solid var(--gold);
+      padding: 12px;
+    }
+
+    .time-box strong {
+      display: block;
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .time-box span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       13. ABOUT SECTION
+    ========================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 450px;
+    }
+
+    .about-image img {
+      height: 100%;
+      min-height: 450px;
+    }
+
+    .about-content h2 {
+      font-family: "Cinzel", serif;
+      color: var(--gold-light);
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    /* =========================================
+       14. REVIEWS
+    ========================================= */
+
+    .reviews {
+      background: var(--dark);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .review-card {
+      background: var(--dark-light);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .review-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .review-card h4 {
+      color: var(--gold-light);
+    }
+
+    /* =========================================
+       15. FAQ
+    ========================================= */
+
+    .faq-container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      text-align: left;
+      background: transparent;
+      color: var(--gold-light);
+      border: none;
+      font-weight: 600;
+    }
+
+    .faq-answer {
+      display: none;
+      padding-top: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       16. NEWSLETTER
+    ========================================= */
+
+    .newsletter {
+      text-align: center;
+      background:
+        linear-gradient(135deg, #281e1e, #100d0d);
+      padding: 80px 20px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 600px;
+      margin: 30px auto 0;
+      gap: 10px;
+    }
+
+    /* =========================================
+       17. FOOTER
+    ========================================= */
+
+    footer {
+      background: #0b0909;
+      border-top: 1px solid var(--border);
+      padding: 70px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+    }
+
+    .footer-logo {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    .footer-about {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .footer-column h3 {
+      color: var(--gold);
+      font-family: "Cinzel", serif;
+      margin-bottom: 20px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 12px;
+    }
+
+    .footer-column a {
+      color: var(--muted);
+      font-size: 13px;
+      transition: var(--transition);
+    }
+
+    .footer-column a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 40px;
+      font-size: 12px;
+    }
+
+    /* =========================================
+       18. MODALS AND CART
+    ========================================= */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 2000;
+      display: none;
+      backdrop-filter: blur(5px);
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(100%, 450px);
+      height: 100%;
+      background: var(--dark);
+      z-index: 2001;
+      padding: 25px;
+      transition: right 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .cart-header h2 {
+      font-family: "Cinzel", serif;
+      color: var(--gold);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      height: 80px;
+      border-radius: 5px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .quantity-controls button {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .subtotal {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .cart-footer .btn {
+      width: 100%;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(92%, 650px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--dark);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 30px;
+      z-index: 2002;
+      display: none;
+    }
+
+    .modal-close {
+      float: right;
+    }
+
+    .modal h2 {
+      font-family: "Cinzel", serif;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .modal img {
+      max-height: 350px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checkout-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .checkout-form label {
+      color: var(--gold-light);
+      font-size: 13px;
+    }
+
+    /* =========================================
+       19. PAYMENT
+    ========================================= */
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .payment-option {
+      border: 1px solid var(--border);
+      padding: 15px 10px;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .payment-option.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(214,179,122,0.10);
+    }
+
+    .payment-details {
+      background: var(--dark-light);
+      padding: 15px;
+      border-radius: 6px;
+    }
+
+    .payment-details strong {
+      color: var(--gold);
+    }
+
+    /* =========================================
+       20. TOAST
+    ========================================= */
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 15px 25px;
+      border-radius: 5px;
+      z-index: 3000;
+      display: none;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    /* =========================================
+       21. BACK TO TOP
+    ========================================= */
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      display: none;
+      z-index: 900;
+    }
+
+    /* =========================================
+       22. EMPTY STATES
+    ========================================= */
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 50px 20px;
+      grid-column: 1 / -1;
+    }
+
+    .empty-state h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    /* =========================================
+       23. ANIMATIONS
+    ========================================= */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .animate {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .delay-1 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.4s;
+    }
+
+    /* =========================================
+       24. RESPONSIVE DESIGN
+    ========================================= */
+
+    @media (max-width: 1100px) {
+
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .notes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 850px) {
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pyramid-wrapper,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .logo {
+        width: 140px;
+      }
+
+      .navbar {
+        gap: 8px;
+      }
+
+      .nav-actions {
+        gap: 5px;
+      }
+
+      .icon-button {
+        padding: 8px;
+      }
+
+      .hero {
+        min-height: 600px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .shop-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature {
+        border: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .payment-methods {
+        grid-template-columns: 1fr;
+      }
+
+      .top-note {
+        width: 55%;
+      }
+
+      .heart-note {
+        width: 75%;
+      }
+
+      .base-note {
+        width: 100%;
+      }
+
+      .toast {
+        left: 15px;
+        right: 15px;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       25. ANNOUNCEMENT
+  ========================================= -->
+
+  <div class="announcement">
+    DISCOVER YOUR SIGNATURE SCENT • PRICES IN NPR • NEPAL
+  </div>
+
+  <!-- =========================================
+       26. HEADER
+  ========================================= -->
+
+  <header>
+
+    <nav class="navbar container">
+
+      <a href="#home">
+
+        <img
+          class="logo"
+          alt="ARMÉ PARFUM"
+          src="https://placehold.co/600x150/100d0d/d6b37a?text=ARM%C3%89+PARFUM">
+
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+
+        <li><a href="#home">Home</a></li>
+
+        <li><a href="#shop">Perfumes</a></li>
+
+        <li><a href="#notes">Fragrance Notes</a></li>
+
+        <li><a href="#about">About</a></li>
+
+        <li><a href="#contact">Contact</a></li>
+
+      </ul>
+
+      <div class="nav-actions">
+
+        <button
+          class="icon-button"
+          id="wishlistOpen"
+          aria-label="Wishlist">
+          ♡
+        </button>
+
+        <button
+          class="icon-button"
+          id="cartOpen"
+          aria-label="Shopping cart">
+
+          🛍
+
+          <span class="cart-count">0</span>
+
+        </button>
+
+        <button
+          class="icon-button menu-toggle"
+          id="menuToggle"
+          aria-label="Menu">
+          ☰
+        </button>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <!-- =========================================
+       27. HERO
+  ========================================= -->
+
+  <section class="hero" id="home">
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <div class="hero-label animate">
+          THE ART OF FRAGRANCE
+        </div>
+
+        <h1 class="animate delay-1">
+
+          Wear Your
+          <span class="gold-text">Emotion.</span>
+
+        </h1>
+
+        <p class="animate delay-2">
+
+          Explore the enchanting world of ARMÉ PARFUM.
+          From creamy vanilla and romantic jasmine to
+          mysterious oud and luxurious amber, discover
+          a fragrance that tells your story.
+
+        </p>
+
+        <div class="hero-buttons animate delay-2">
+
+          <a href="#shop" class="btn">
+            Explore Collection
+          </a>
+
+          <a href="#notes" class="btn btn-outline">
+            Discover Notes
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       28. FEATURES
+  ========================================= -->
+
+  <div class="container">
+
+    <div class="features">
+
+      <div class="feature">
+
+        <div class="feature-icon">✧</div>
+
+        <h3>Premium Fragrance</h3>
+
+        <p>Elegant signature scents</p>
+
+      </div>
+
+      <div class="feature">
+
+        <div class="feature-icon">❀</div>
+
+        <h3>Beautiful Notes</h3>
+
+        <p>Floral, sweet and woody aromas</p>
+
+      </div>
+
+      <div class="feature">
+
+        <div class="feature-icon">♢</div>
+
+        <h3>Luxury Packaging</h3>
+
+        <p>Perfect for memorable gifts</p>
+
+      </div>
+
+      <div class="feature">
+
+        <div class="feature-icon">रु</div>
+
+        <h3>Prices in NPR</h3>
+
+        <p>Made for Nepalese customers</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================
+       29. SHOP SECTION
+  ========================================= -->
+
+  <section class="section" id="shop">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        The Perfume Collection
+      </h2>
+
+      <p class="section-description">
+
+        Find your perfect fragrance among our floral,
+        gourmand, fresh, spicy, woody and oriental
+        perfume collections.
+
+      </p>
+
+      <div class="shop-controls">
+
+        <input
+          type="search"
+          class="control"
+          id="productSearch"
+          placeholder="Search vanilla, jasmine, oud...">
+
+        <select class="control" id="categoryFilter">
+
+          <option value="all">
+            All Categories
+          </option>
+
+          <option value="floral">
+            Floral
+          </option>
+
+          <option value="gourmand">
+            Gourmand
+          </option>
+
+          <option value="woody">
+            Woody
+          </option>
+
+          <option value="fresh">
+            Fresh
+          </option>
+
+          <option value="spicy">
+            Spicy
+          </option>
+
+          <option value="oriental">
+            Oriental
+          </option>
+
+        </select>
+
+        <select class="control" id="sortProducts">
+
+          <option value="default">
+            Featured Products
+          </option>
+
+          <option value="low">
+            Price: Low to High
+          </option>
+
+          <option value="high">
+            Price: High to Low
+          </option>
+
+          <option value="name">
+            Name: A to Z
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="filter-buttons" id="noteFilters">
+
+        <button class="filter-btn active" data-note="all">
+          All Notes
+        </button>
+
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+
+        <!-- Products generated with JavaScript -->
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       30. FRAGRANCE NOTES
+  ========================================= -->
+
+  <section class="section notes-section" id="notes">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Explore Fragrance Notes
+      </h2>
+
+      <p class="section-description">
+
+        Every perfume is a beautiful composition of
+        ingredients. Explore the unique personality
+        of each fragrance note.
+
+      </p>
+
+      <div class="notes-grid" id="notesGrid">
+
+        <!-- Notes generated with JavaScript -->
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       31. PERFUME PYRAMID
+  ========================================= -->
+
+  <section class="section">
+
+    <div class="container pyramid-wrapper">
+
+      <div class="pyramid-image">
+
+        <div class="pyramid-level top-note">
+
+          <h3>Top Notes</h3>
+
+          <p>First impression</p>
+
+        </div>
+
+        <div class="pyramid-level heart-note">
+
+          <h3>Heart Notes</h3>
+
+          <p>Personality</p>
+
+        </div>
+
+        <div class="pyramid-level base-note">
+
+          <h3>Base Notes</h3>
+
+          <p>Lasting character</p>
+
+        </div>
+
+      </div>
+
+      <div class="pyramid-content">
+
+        <h2 class="section-title" style="text-align:left">
+
+          The Fragrance Pyramid
+
+        </h2>
+
+        <h3>Top Notes</h3>
+
+        <p>
+
+          The first notes you smell after applying
+          perfume. Mint, citrus and fruity notes
+          often create a fresh opening.
+
+        </p>
+
+        <h3>Heart Notes</h3>
+
+        <p>
+
+          The heart of a fragrance develops after
+          the opening. Rose, jasmine, lavender and
+          orchid add personality.
+
+        </p>
+
+        <h3>Base Notes</h3>
+
+        <p>
+
+          Deep notes such as oud, amber, musk,
+          vetiver and patchouli create the
+          foundation of a perfume.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       32. SPECIAL OFFER
+  ========================================= -->
+
+  <section class="offer">
+
+    <div class="container">
+
+      <div class="offer-content">
+
+        <p class="gold-text">
+          LIMITED TIME FRAGRANCE OFFER
+        </p>
+
+        <h2>
+          Luxury Has a Scent.
+        </h2>
+
+        <p>
+
+          Discover selected signature fragrances
+          at special collection prices.
+
+        </p>
+
+        <div class="countdown">
+
+          <div class="time-box">
+
+            <strong id="days">00</strong>
+
+            <span>DAYS</span>
+
+          </div>
+
+          <div class="time-box">
+
+            <strong id="hours">00</strong>
+
+            <span>HOURS</span>
+
+          </div>
+
+          <div class="time-box">
+
+            <strong id="minutes">00</strong>
+
+            <span>MINUTES</span>
+
+          </div>
+
+          <div class="time-box">
+
+            <strong id="seconds">00</strong>
+
+            <span>SECONDS</span>
+
+          </div>
+
+        </div>
+
+        <a href="#shop" class="btn">
+          Shop Collection
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       33. ABOUT
+  ========================================= -->
+
+  <section class="section" id="about">
+
+    <div class="container about-grid">
+
+      <div class="about-image">
+
+        <img
+          loading="lazy"
+          alt="Luxury perfume collection"
+          src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85">
+
+      </div>
+
+      <div class="about-content">
+
+        <p class="gold-text">
+          OUR FRAGRANCE PHILOSOPHY
+        </p>
+
+        <h2>About ARMÉ PARFUM</h2>
+
+        <p>
+
+          ARMÉ PARFUM is a luxury-inspired fragrance
+          concept that celebrates emotions, memories
+          and individuality through scent.
+
+        </p>
+
+        <p>
+
+          We explore everything from delicate white
+          flowers and juicy peaches to smoky incense,
+          precious woods and irresistible caramel.
+
+        </p>
+
+        <p>
+
+          Our collection brings together fragrance
+          families designed for different moods,
+          personalities and occasions.
+
+        </p>
+
+        <a href="#shop" class="btn btn-outline">
+          Explore Our Collection
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       34. CUSTOMER REVIEWS
+  ========================================= -->
+
+  <section class="section reviews">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Fragrance Experiences
+      </h2>
+
+      <p class="section-description">
+
+        Example testimonials for the ARMÉ PARFUM
+        website concept.
+
+      </p>
+
+      <div class="review-grid">
+
+        <div class="review-card">
+
+          <div class="review-stars">
+            ★★★★★
+          </div>
+
+          <p>
+
+            “The vanilla and caramel combination
+            sounds warm, comforting and elegant.”
+
+          </p>
+
+          <h4>— Example customer</h4>
+
+        </div>
+
+        <div class="review-card">
+
+          <div class="review-stars">
+            ★★★★★
+          </div>
+
+          <p>
+
+            “Jasmine and white flowers create such
+            a beautiful romantic fragrance.”
+
+          </p>
+
+          <h4>— Example customer</h4>
+
+        </div>
+
+        <div class="review-card">
+
+          <div class="review-stars">
+            ★★★★★
+          </div>
+
+          <p>
+
+            “Oud and amber are perfect for a rich
+            evening fragrance experience.”
+
+          </p>
+
+          <h4>— Example customer</h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       35. FAQ
+  ========================================= -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="faq-container">
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            What are perfume notes?
+
+            <span>+</span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            Perfume notes are the individual scents
+            that create a fragrance, such as vanilla,
+            rose, jasmine, amber and musk.
+
+          </div>
+
+        </div>
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            What is the difference between top,
+            heart and base notes?
+
+            <span>+</span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            Top notes create the opening impression,
+            heart notes form the main personality,
+            and base notes create the deeper
+            fragrance foundation.
+
+          </div>
+
+        </div>
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            Which fragrance is sweet?
+
+            <span>+</span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            Vanilla, caramel, peach and coffee can
+            create sweet or gourmand fragrances.
+
+          </div>
+
+        </div>
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            Which fragrance is floral?
+
+            <span>+</span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            Jasmine, rose, lavender, orchid and lily
+            are popular floral fragrance notes.
+
+          </div>
+
+        </div>
+
+        <div class="faq-item">
+
+          <button class="faq-question">
+
+            How can I arrange payment?
+
+            <span>+</span>
+
+          </button>
+
+          <div class="faq-answer">
+
+            Contact the ARMÉ PARFUM payment number
+            9812345678 to confirm available payment
+            methods and order arrangements.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       36. NEWSLETTER
+  ========================================= -->
+
+  <section class="newsletter">
+
+    <h2 class="section-title">
+      Join The Fragrance Society
+    </h2>
+
+    <p class="section-description">
+
+      Discover new scents, perfume inspiration
+      and special collection announcements.
+
+    </p>
+
+    <form class="newsletter-form" id="newsletterForm">
+
+      <input
+        type="email"
+        class="control"
+        placeholder="Enter your email address"
+        required>
+
+      <button type="submit" class="btn">
+        Subscribe
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- =========================================
+       37. FOOTER
+  ========================================= -->
+
+  <footer id="contact">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+
+          <img
+            class="footer-logo"
+            alt="ARMÉ PARFUM"
+            src="https://placehold.co/600x150/0b0909/d6b37a?text=ARM%C3%89+PARFUM">
+
+          <p class="footer-about">
+
+            Luxury fragrances inspired by emotions,
+            nature and unforgettable memories.
+            Discover your signature scent with
+            ARMÉ PARFUM Nepal.
+
+          </p>
+
+        </div>
+
+        <div class="footer-column">
+
+          <h3>Quick Links</h3>
+
+          <ul>
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#shop">Shop</a></li>
+
+            <li><a href="#notes">Notes</a></li>
+
+            <li><a href="#about">About</a></li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-column">
+
+          <h3>Collections</h3>
+
+          <ul>
+
+            <li><a href="#shop">Floral Perfumes</a></li>
+
+            <li><a href="#shop">Sweet Perfumes</a></li>
+
+            <li><a href="#shop">Woody Perfumes</a></li>
+
+            <li><a href="#shop">Oriental Perfumes</a></li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-column">
+
+          <h3>Contact & Payment</h3>
+
+          <ul>
+
+            <li>
+
+              <a href="tel:9812345678">
+
+                Phone: 9812345678
+
+              </a>
+
+            </li>
+
+            <li>
+
+              <a href="https://wa.me/9779812345678"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                WhatsApp Payment Contact
+
+              </a>
+
+            </li>
+
+            <li>
+
+              <a href="sms:9812345678">
+
+                Send SMS
+
+              </a>
+
+            </li>
+
+            <li>
+
+              <a href="mailto:armeparfum@example.com">
+
+                Email ARMÉ PARFUM
+
+              </a>
+
+            </li>
+
+            <li>
+
+              Nepal | NPR Currency
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="copyright">
+
+        © <span id="year"></span>
+        ARMÉ PARFUM.
+        All Rights Reserved.
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- =========================================
+       38. CART DRAWER
+  ========================================= -->
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+
+      <h2>Your Shopping Bag</h2>
+
+      <button
+        class="icon-button"
+        id="cartClose">
+
+        ✕
+
+      </button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+
+      <div class="subtotal">
+
+        <span>Subtotal</span>
+
+        <span id="cartTotal">
+          NPR 0
+        </span>
+
+      </div>
+
+      <button class="btn" id="checkoutBtn">
+
+        Proceed to Checkout
+
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- =========================================
+       39. PRODUCT MODAL
+  ========================================= -->
+
+  <div class="modal" id="productModal">
+
+    <button class="icon-button modal-close">
+      ✕
+    </button>
+
+    <div id="productModalContent"></div>
+
+  </div>
+
+  <!-- =========================================
+       40. WISHLIST MODAL
+  ========================================= -->
+
+  <div class="modal" id="wishlistModal">
+
+    <button class="icon-button modal-close">
+      ✕
+    </button>
+
+    <h2>Your Wishlist</h2>
+
+    <div id="wishlistItems"></div>
+
+  </div>
+
+  <!-- =========================================
+       41. NOTE MODAL
+  ========================================= -->
+
+  <div class="modal" id="noteModal">
+
+    <button class="icon-button modal-close">
+      ✕
+    </button>
+
+    <div id="noteModalContent"></div>
+
+  </div>
+
+  <!-- =========================================
+       42. CHECKOUT MODAL
+  ========================================= -->
+
+  <div class="modal" id="checkoutModal">
+
+    <button class="icon-button modal-close">
+      ✕
+    </button>
+
+    <h2>Checkout</h2>
+
+    <form class="checkout-form" id="checkoutForm">
+
+      <label>Full Name</label>
+
+      <input
+        class="control"
+        id="customerName"
+        required>
+
+      <label>Phone Number</label>
+
+      <input
+        class="control"
+        type="tel"
+        id="customerPhone"
+        pattern="[0-9]{10}"
+        placeholder="98XXXXXXXX"
+        required>
+
+      <label>Delivery Address</label>
+
+      <textarea
+        class="control"
+        id="customerAddress"
+        rows="3"
+        required></textarea>
+
+      <label>Select Payment Method</label>
+
+      <div class="payment-methods">
+
+        <button
+          type="button"
+          class="payment-option active"
+          data-payment="Cash on Delivery">
+
+          Cash on Delivery
+
+        </button>
+
+        <button
+          type="button"
+          class="payment-option"
+          data-payment="eSewa">
+
+          eSewa
+
+        </button>
+
+        <button
+          type="button"
+          class="payment-option"
+          data-payment="Khalti">
+
+          Khalti
+
+        </button>
+
+      </div>
+
+      <div class="payment-details">
+
+        <p>
+
+          Payment Contact:
+
+          <strong>9812345678</strong>
+
+        </p>
+
+        <p>
+
+          Order Total:
+
+          <strong id="checkoutTotal">
+            NPR 0
+          </strong>
+
+        </p>
+
+        <p id="paymentMessage">
+
+          Payment will be confirmed directly
+          with the seller.
+
+        </p>
+
+      </div>
+
+      <button type="submit" class="btn">
+
+        Contact to Place Order
+
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- =========================================
+       43. TOAST AND BACK TO TOP
+  ========================================= -->
+
+  <div class="toast" id="toast"></div>
+
+  <button
+    class="btn back-to-top"
+    id="backToTop">
+
+    ↑
+
+  </button>
+
+  <!-- =========================================
+       44. JAVASCRIPT
+  ========================================= -->
+
+  <script>
+
+    /* =========================================
+       FRAGRANCE NOTE DATABASE
+    ========================================= */
+
+    const fragranceNotes = [
+
+      {
+        name: "Vanilla",
+        icon: "🍦",
+        family: "Gourmand",
+        description:
+          "Creamy, warm, sweet and comforting.",
+        details:
+          "Vanilla creates a smooth, delicious and cozy fragrance character. It blends beautifully with caramel, coffee, amber and musk."
+      },
+
+      {
+        name: "Jasmine",
+        icon: "🌼",
+        family: "Floral",
+        description:
+          "Elegant, romantic and intoxicating.",
+        details:
+          "Jasmine is a classic white floral note that adds elegance, richness and romantic character to perfumes."
+      },
+
+      {
+        name: "Rose",
+        icon: "🌹",
+        family: "Floral",
+        description:
+          "Soft, romantic and timeless.",
+        details:
+          "Rose can smell fresh, powdery, sweet or rich. It pairs beautifully with oud, musk, peach and patchouli."
+      },
+
+      {
+        name: "Lavender",
+        icon: "💜",
+        family: "Aromatic",
+        description:
+          "Herbal, fresh and calming.",
+        details:
+          "Lavender combines floral softness with aromatic freshness. It works well with vanilla, mint and woody notes."
+      },
+
+      {
+        name: "Saffron",
+        icon: "✨",
+        family: "Spicy",
+        description:
+          "Luxurious, warm and exotic.",
+        details:
+          "Saffron creates a rich, slightly leathery and spicy character. It is often combined with oud and amber."
+      },
+
+      {
+        name: "Peach",
+        icon: "🍑",
+        family: "Fruity",
+        description:
+          "Juicy, sweet and velvety.",
+        details:
+          "Peach adds a soft fruity sweetness that complements white flowers, vanilla, rose and musk."
+      },
+
+      {
+        name: "Coffee",
+        icon: "☕",
+        family: "Gourmand",
+        description:
+          "Roasted, bold and addictive.",
+        details:
+          "Coffee gives perfumes a dark roasted character. Vanilla and caramel soften its intensity."
+      },
+
+      {
+        name: "Orchid",
+        icon: "🌺",
+        family: "Floral",
+        description:
+          "Exotic, soft and mysterious.",
+        details:
+          "Orchid accords often create a creamy, elegant and exotic floral impression."
+      },
+
+      {
+        name: "Lily",
+        icon: "🤍",
+        family: "Floral",
+        description:
+          "Clean, delicate and graceful.",
+        details:
+          "Lily brings a fresh floral character that pairs well with jasmine, musk and green notes."
+      },
+
+      {
+        name: "Frankincense",
+        icon: "🕯",
+        family: "Oriental",
+        description:
+          "Smoky, resinous and spiritual.",
+        details:
+          "Frankincense adds an incense-like, aromatic depth that works beautifully with oud and amber."
+      },
+
+      {
+        name: "Vetiver",
+        icon: "🌿",
+        family: "Woody",
+        description:
+          "Earthy, green and sophisticated.",
+        details:
+          "Vetiver provides an earthy woody foundation with dry, smoky or grassy characteristics."
+      },
+
+      {
+        name: "Mint",
+        icon: "🍃",
+        family: "Fresh",
+        description:
+          "Cool, crisp and refreshing.",
+        details:
+          "Mint adds a refreshing aromatic opening and works with lavender, vetiver and green notes."
+      },
+
+      {
+        name: "Amber",
+        icon: "🟠",
+        family: "Oriental",
+        description:
+          "Golden, warm and sensual.",
+        details:
+          "Amber accords create a warm, resinous and often sweet foundation for luxurious perfumes."
+      },
+
+      {
+        name: "Oud",
+        icon: "🪵",
+        family: "Woody",
+        description:
+          "Deep, smoky and mysterious.",
+        details:
+          "Oud is associated with agarwood and creates a powerful woody fragrance character."
+      },
+
+      {
+        name: "Caramel",
+        icon: "🍯",
+        family: "Gourmand",
+        description:
+          "Buttery, sugary and delicious.",
+        details:
+          "Caramel brings a rich dessert-like sweetness that blends naturally with vanilla and coffee."
+      },
+
+      {
+        name: "Patchouli",
+        icon: "🌱",
+        family: "Woody",
+        description:
+          "Earthy, rich and warm.",
+        details:
+          "Patchouli creates an earthy, deep foundation and balances sweet floral and amber notes."
+      },
+
+      {
+        name: "Musk",
+        icon: "☁️",
+        family: "Musky",
+        description:
+          "Soft, clean and skin-like.",
+        details:
+          "Musk adds a smooth, comforting character and helps create a soft fragrance finish."
+      }
+
+    ];
+
+    /* =========================================
+       PRODUCT DATABASE
+       All prices are sample prices in NPR.
+    ========================================= */
+
+    const products = [
+
+      {
+        id: 1,
+        name: "Velvet Vanilla",
+        category: "gourmand",
+        notes: ["Vanilla", "Caramel", "Musk"],
+        price: 2499,
+        oldPrice: 2999,
+        rating: 5,
+        badge: "BESTSELLER",
+        size: "50 ml",
+        description:
+          "A creamy and comforting blend of vanilla, caramel and soft musk.",
+        image:
+          "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 2,
+        name: "Jasmine Royale",
+        category: "floral",
+        notes: ["Jasmine", "Lily", "Musk"],
+        price: 2899,
+        oldPrice: 3299,
+        rating: 5,
+        badge: "NEW",
+        size: "50 ml",
+        description:
+          "A graceful white floral fragrance with a soft musky finish.",
+        image:
+          "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 3,
+        name: "Rose Éternelle",
+        category: "floral",
+        notes: ["Rose", "Peach", "Patchouli"],
+        price: 2699,
+        oldPrice: 3199,
+        rating: 5,
+        badge: "ROMANTIC",
+        size: "50 ml",
+        description:
+          "A romantic composition of delicate rose, juicy peach and earthy patchouli.",
+        image:
+          "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 4,
+        name: "Lavender Dreams",
+        category: "fresh",
+        notes: ["Lavender", "Mint", "Musk"],
+        price: 2199,
+        oldPrice: 2599,
+        rating: 4,
+        badge: "FRESH",
+        size: "50 ml",
+        description:
+          "A calming aromatic blend of lavender and cool mint.",
+        image:
+          "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 5,
+        name: "Saffron Gold",
+        category: "spicy",
+        notes: ["Saffron", "Amber", "Oud"],
+        price: 3499,
+        oldPrice: 3999,
+        rating: 5,
+        badge: "LUXURY",
+        size: "50 ml",
+        description:
+          "A luxurious spicy fragrance inspired by saffron and precious woods.",
+        image:
+          "https://images.unsplash.com/photo-1592945403244-b3fa7b6d7dce?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 6,
+        name: "Peach Blossom",
+        category: "floral",
+        notes: ["Peach", "Jasmine", "Musk"],
+        price: 2399,
+        oldPrice: 2799,
+        rating: 4,
+        badge: "POPULAR",
+        size: "50 ml",
+        description:
+          "Juicy peach meets delicate jasmine in a soft fruity floral fragrance.",
+        image:
+          "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 7,
+        name: "Midnight Coffee",
+        category: "gourmand",
+        notes: ["Coffee", "Vanilla", "Caramel"],
+        price: 2799,
+        oldPrice: 3299,
+        rating: 5,
+        badge: "INTENSE",
+        size: "50 ml",
+        description:
+          "Dark roasted coffee wrapped in creamy vanilla and caramel sweetness.",
+        image:
+          "https://images.unsplash.com/photo-1616948056932-e4e90f96877b?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 8,
+        name: "Black Orchid",
+        category: "floral",
+        notes: ["Orchid", "Amber", "Patchouli"],
+        price: 3299,
+        oldPrice: 3799,
+        rating: 5,
+        badge: "PREMIUM",
+        size: "50 ml",
+        description:
+          "A mysterious floral fragrance with deep amber and earthy patchouli.",
+        image:
+          "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 9,
+        name: "White Lily",
+        category: "floral",
+        notes: ["Lily", "Jasmine", "Musk"],
+        price: 2299,
+        oldPrice: 2699,
+        rating: 4,
+        badge: "ELEGANT",
+        size: "50 ml",
+        description:
+          "A delicate white floral perfume with a clean musky character.",
+        image:
+          "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 10,
+        name: "Sacred Incense",
+        category: "oriental",
+        notes: ["Frankincense", "Amber", "Oud"],
+        price: 3699,
+        oldPrice: 4299,
+        rating: 5,
+        badge: "EXCLUSIVE",
+        size: "50 ml",
+        description:
+          "Smoky incense and deep woods create a mysterious oriental fragrance.",
+        image:
+          "https://images.unsplash.com/photo-1616948056932-e4e90f96877b?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 11,
+        name: "Earth Vetiver",
+        category: "woody",
+        notes: ["Vetiver", "Mint", "Musk"],
+        price: 2599,
+        oldPrice: 2999,
+        rating: 4,
+        badge: "WOODY",
+        size: "50 ml",
+        description:
+          "A green earthy fragrance with fresh mint and dry woody undertones.",
+        image:
+          "https://images.unsplash.com/photo-1592945403244-b3fa7b6d7dce?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 12,
+        name: "Mint Breeze",
+        category: "fresh",
+        notes: ["Mint", "Lavender", "Lily"],
+        price: 1999,
+        oldPrice: 2399,
+        rating: 4,
+        badge: "FRESH",
+        size: "50 ml",
+        description:
+          "A crisp and refreshing aromatic floral scent.",
+        image:
+          "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 13,
+        name: "Golden Amber",
+        category: "oriental",
+        notes: ["Amber", "Vanilla", "Musk"],
+        price: 2999,
+        oldPrice: 3499,
+        rating: 5,
+        badge: "SIGNATURE",
+        size: "50 ml",
+        description:
+          "A golden warm amber perfume softened by vanilla and musk.",
+        image:
+          "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 14,
+        name: "Royal Oud",
+        category: "woody",
+        notes: ["Oud", "Saffron", "Frankincense"],
+        price: 3999,
+        oldPrice: 4599,
+        rating: 5,
+        badge: "ROYAL",
+        size: "50 ml",
+        description:
+          "A deep luxurious fragrance combining oud, saffron and smoky incense.",
+        image:
+          "https://images.unsplash.com/photo-1616948056932-e4e90f96877b?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 15,
+        name: "Caramel Kiss",
+        category: "gourmand",
+        notes: ["Caramel", "Vanilla", "Peach"],
+        price: 2499,
+        oldPrice: 2899,
+        rating: 5,
+        badge: "SWEET",
+        size: "50 ml",
+        description:
+          "A deliciously sweet fragrance with caramel, creamy vanilla and peach.",
+        image:
+          "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 16,
+        name: "Patchouli Noir",
+        category: "woody",
+        notes: ["Patchouli", "Amber", "Vetiver"],
+        price: 3199,
+        oldPrice: 3699,
+        rating: 5,
+        badge: "DARK",
+        size: "50 ml",
+        description:
+          "An earthy, warm and sophisticated fragrance with a dark woody finish.",
+        image:
+          "https://images.unsplash.com/photo-1592945403244-b3fa7b6d7dce?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 17,
+        name: "Pure Musk",
+        category: "fresh",
+        notes: ["Musk", "Lily", "Vanilla"],
+        price: 2299,
+        oldPrice: 2699,
+        rating: 4,
+        badge: "MINIMAL",
+        size: "50 ml",
+        description:
+          "A soft, clean and comforting musky fragrance for everyday moments.",
+        image:
+          "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=700&q=85"
+      },
+
+      {
+        id: 18,
+        name: "Oriental Elixir",
+        category: "oriental",
+        notes: ["Amber", "Saffron", "Vanilla"],
+        price: 3599,
+        oldPrice: 4199,
+        rating: 5,
+        badge: "SPECIAL",
+        size: "50 ml",
+        description:
+          "A rich oriental perfume with spicy saffron and warm vanilla amber.",
+        image:
+          "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
+      }
+
+    ];
+
+    /* =========================================
+       APPLICATION STATE
+    ========================================= */
+
+    let cart = JSON.parse(
+      localStorage.getItem("armeCart") || "[]"
+    );
+
+    let wishlist = JSON.parse(
+      localStorage.getItem("armeWishlist") || "[]"
+    );
+
+    let activeNote = "all";
+
+    let selectedPayment = "Cash on Delivery";
+
+    /* =========================================
+       CURRENCY FORMATTER
+    ========================================= */
+
+    function formatNPR(amount) {
+
+      return "NPR " +
+        new Intl.NumberFormat("en-NP").format(amount);
+
+    }
+
+    /* =========================================
+       SAVE DATA
+    ========================================= */
+
+    function saveData() {
+
+      localStorage.setItem(
+        "armeCart",
+        JSON.stringify(cart)
+      );
+
+      localStorage.setItem(
+        "armeWishlist",
+        JSON.stringify(wishlist)
+      );
+    }
+
+    /* =========================================
+       PRODUCT TEMPLATE
+    ========================================= */
+
+    function productTemplate(product) {
+
+      const isWishlisted =
+        wishlist.includes(product.id);
+
+      return `
+
+        <article class="product-card">
+
+          <span class="product-badge">
+
+            ${product.badge}
+
+          </span>
+
+          <button
+            class="wishlist-btn
+              ${isWishlisted ? "active" : ""}"
+            onclick="toggleWishlist(${product.id})"
+            aria-label="Add to wishlist">
+
+            ${isWishlisted ? "♥" : "♡"}
+
+          </button>
+
+          <div class="product-image">
+
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              loading="lazy">
+
+          </div>
+
+          <div class="product-info">
+
+            <p class="product-category">
+
+              ${product.category}
+              • ${product.size}
+
+            </p>
+
+            <h3 class="product-name">
+
+              ${product.name}
+
+            </h3>
+
+            <p class="product-notes">
+
+              ${product.notes.join(" • ")}
+
+            </p>
+
+            <div class="product-rating">
+
+              ${"★".repeat(product.rating)}
+              ${"☆".repeat(5 - product.rating)}
+
+            </div>
+
+            <div class="product-price">
+
+              ${formatNPR(product.price)}
+
+              <span class="old-price">
+
+                ${formatNPR(product.oldPrice)}
+
+              </span>
+
+            </div>
+
+            <div class="product-actions">
+
+              <button
+                class="btn btn-small"
+                onclick="addToCart(${product.id})">
+
+                Add to Bag
+
+              </button>
+
+              <button
+                class="btn btn-small btn-outline"
+                onclick="showProduct(${product.id})">
+
+                Details
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      `;
+    }
+
+    /* =========================================
+       RENDER PRODUCTS
+    ========================================= */
+
+    function renderProducts() {
+
+      const search =
+        $("#productSearch").val().toLowerCase();
+
+      const category =
+        $("#categoryFilter").val();
+
+      const sorting =
+        $("#sortProducts").val();
+
+      let filtered = products.filter(product => {
+
+        const searchable = [
+          product.name,
+          product.category,
+          ...product.notes
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+          searchable.includes(search);
+
+        const matchesCategory =
+          category === "all" ||
+          product.category === category;
+
+        const matchesNote =
+          activeNote === "all" ||
+          product.notes.includes(activeNote);
+
+        return (
+          matchesSearch &&
+          matchesCategory &&
+          matchesNote
+        );
+
+      });
+
+      if (sorting === "low") {
+
+        filtered.sort((a, b) =>
+          a.price - b.price
+        );
+      }
+
+      if (sorting === "high") {
+
+        filtered.sort((a, b) =>
+          b.price - a.price
+        );
+      }
+
+      if (sorting === "name") {
+
+        filtered.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
+      }
+
+      if (!filtered.length) {
+
+        $("#productsGrid").html(`
+
+          <div class="empty-state">
+
+            <h3>No perfumes found</h3>
+
+            <p>
+
+              Try another fragrance note
+              or search term.
+
+            </p>
+
+          </div>
+
+        `);
+
+        return;
+      }
+
+      $("#productsGrid").html(
+
+        filtered.map(productTemplate).join("")
+
+      );
+    }
+
+    /* =========================================
+       RENDER NOTE FILTERS
+    ========================================= */
+
+    function renderNoteFilters() {
+
+      fragranceNotes.forEach(note => {
+
+        $("#noteFilters").append(`
+
+          <button
+            class="filter-btn"
+            data-note="${note.name}">
+
+            ${note.name}
+
+          </button>
+
+        `);
+
+      });
+    }
+
+    /* =========================================
+       RENDER NOTE CARDS
+    ========================================= */
+
+    function renderNotes() {
+
+      const html = fragranceNotes.map(note => `
+
+        <article
+          class="note-card"
+          onclick="showNote('${note.name}')">
+
+          <div class="note-icon">
+
+            ${note.icon}
+
+          </div>
+
+          <h3>${note.name}</h3>
+
+          <p class="gold-text">
+
+            ${note.family}
+
+          </p>
+
+          <p>${note.description}</p>
+
+        </article>
+
+      `).join("");
+
+      $("#notesGrid").html(html);
+    }
+
+    /* =========================================
+       ADD TO CART
+    ========================================= */
+
+    function addToCart(id) {
+
+      const product = products.find(
+        item => item.id === id
+      );
+
+      if (!product) return;
+
+      const existing = cart.find(
+        item => item.id === id
+      );
+
+      if (existing) {
+
+        existing.quantity++;
+
+      } else {
+
+        cart.push({
+          id: id,
+          quantity: 1
+        });
+      }
+
+      saveData();
+
+      renderCart();
+
+      showToast(
+        product.name + " added to your bag!"
+      );
+    }
+
+    /* =========================================
+       REMOVE FROM CART
+    ========================================= */
+
+    function removeFromCart(id) {
+
+      cart = cart.filter(
+        item => item.id !== id
+      );
+
+      saveData();
+
+      renderCart();
+    }
+
+    /* =========================================
+       UPDATE QUANTITY
+    ========================================= */
+
+    function updateQuantity(id, change) {
+
+      const item = cart.find(
+        product => product.id === id
+      );
+
+      if (!item) return;
+
+      item.quantity += change;
+
+      if (item.quantity <= 0) {
+
+        removeFromCart(id);
+
+        return;
+      }
+
+      saveData();
+
+      renderCart();
+    }
+
+    /* =========================================
+       CALCULATE TOTAL
+    ========================================= */
+
+    function getCartTotal() {
+
+      return cart.reduce((total, item) => {
+
+        const product = products.find(
+          p => p.id === item.id
+        );
+
+        if (!product) return total;
+
+        return total +
+          product.price * item.quantity;
+
+      }, 0);
+    }
+
+    /* =========================================
+       RENDER CART
+    ========================================= */
+
+    function renderCart() {
+
+      cart = cart.filter(item =>
+        products.some(product =>
+          product.id === item.id
+        )
+      );
+
+      const count = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      );
+
+      $(".cart-count").text(count);
+
+      if (!cart.length) {
+
+        $("#cartItems").html(`
+
+          <div class="empty-state">
+
+            <h3>Your bag is empty</h3>
+
+            <p>
+
+              Discover a fragrance you love.
+
+            </p>
+
+          </div>
+
+        `);
+
+      } else {
+
+        const html = cart.map(item => {
+
+          const product = products.find(
+            p => p.id === item.id
+          );
+
+          return `
+
+            <div class="cart-item">
+
+              <img
+                src="${product.image}"
+                alt="${product.name}">
+
+              <div>
+
+                <h4>${product.name}</h4>
+
+                <p class="gold-text">
+
+                  ${formatNPR(product.price)}
+
+                </p>
+
+                <div class="quantity-controls">
+
+                  <button onclick="updateQuantity(${product.id}, -1)">
+                    −
+                  </button>
+
+                  <span>${item.quantity}</span>
+
+                  <button onclick="updateQuantity(${product.id}, 1)">
+                    +
+                  </button>
+
+                  <button onclick="removeFromCart(${product.id})">
+                    Remove
+                  </button>
+
+                </div>
+
+              </div>
+
+              <strong>
+
+                ${formatNPR(
+                  product.price * item.quantity
+                )}
+
+              </strong>
+
+            </div>
+
+          `;
+
+        }).join("");
+
+        $("#cartItems").html(html);
+      }
+
+      $("#cartTotal").text(
+        formatNPR(getCartTotal())
+      );
+
+      $("#checkoutTotal").text(
+        formatNPR(getCartTotal())
+      );
+    }
+
+    /* =========================================
+       WISHLIST
+    ========================================= */
+
+    function toggleWishlist(id) {
+
+      const product = products.find(
+        item => item.id === id
+      );
+
+      if (!product) return;
+
+      if (wishlist.includes(id)) {
+
+        wishlist = wishlist.filter(
+          item => item !== id
+        );
+
+        showToast(
+          product.name + " removed from wishlist."
+        );
+
+      } else {
+
+        wishlist.push(id);
+
+        showToast(
+          product.name + " saved to wishlist!"
+        );
+      }
+
+      saveData();
+
+      renderProducts();
+
+      renderWishlist();
+    }
+
+    /* =========================================
+       RENDER WISHLIST
+    ========================================= */
+
+    function renderWishlist() {
+
+      if (!wishlist.length) {
+
+        $("#wishlistItems").html(`
+
+          <div class="empty-state">
+
+            <h3>Your wishlist is empty</h3>
+
+            <p>
+
+              Save your favorite fragrances.
+
+            </p>
+
+          </div>
+
+        `);
+
+        return;
+      }
+
+      const html = wishlist.map(id => {
+
+        const product = products.find(
+          item => item.id === id
+        );
+
+        if (!product) return "";
+
+        return `
+
+          <div class="cart-item">
+
+            <img
+              src="${product.image}"
+              alt="${product.name}">
+
+            <div>
+
+              <h4>${product.name}</h4>
+
+              <p class="gold-text">
+
+                ${formatNPR(product.price)}
+
+              </p>
+
+              <button
+                class="btn btn-small"
+                onclick="addToCart(${product.id})">
+
+                Add to Bag
+
+              </button>
+
+            </div>
+
+            <button
+              class="icon-button"
+              onclick="toggleWishlist(${product.id})">
+
+              ✕
+
+            </button>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+      $("#wishlistItems").html(html);
+    }
+
+    /* =========================================
+       PRODUCT DETAILS
+    ========================================= */
+
+    function showProduct(id) {
+
+      const product = products.find(
+        item => item.id === id
+      );
+
+      if (!product) return;
+
+      $("#productModalContent").html(`
+
+        <img
+          src="${product.image}"
+          alt="${product.name}">
+
+        <p class="gold-text">
+
+          ${product.category.toUpperCase()}
+
+        </p>
+
+        <h2>${product.name}</h2>
+
+        <p>${product.description}</p>
+
+        <p>
+
+          <strong class="gold-text">
+
+            Fragrance Notes:
+
+          </strong>
+
+          ${product.notes.join(", ")}
+
+        </p>
+
+        <p>
+
+          <strong class="gold-text">
+
+            Bottle Size:
+
+          </strong>
+
+          ${product.size}
+
+        </p>
+
+        <p>
+
+          <strong class="gold-text">
+
+            Price:
+
+          </strong>
+
+          ${formatNPR(product.price)}
+
+        </p>
+
+        <button
+          class="btn"
+          onclick="addToCart(${product.id})">
+
+          Add to Shopping Bag
+
+        </button>
+
+      `);
+
+      openModal("#productModal");
+    }
+
+    /* =========================================
+       NOTE DETAILS
+    ========================================= */
+
+    function showNote(name) {
+
+      const note = fragranceNotes.find(
+        item => item.name === name
+      );
+
+      if (!note) return;
+
+      $("#noteModalContent").html(`
+
+        <div class="note-icon">
+
+          ${note.icon}
+
+        </div>
+
+        <h2>${note.name}</h2>
+
+        <p class="gold-text">
+
+          Fragrance Family: ${note.family}
+
+        </p>
+
+        <p>${note.details}</p>
+
+        <button
+          class="btn"
+          onclick="filterByNote('${note.name}')">
+
+          Shop ${note.name} Perfumes
+
+        </button>
+
+      `);
+
+      openModal("#noteModal");
+    }
+
+    /* =========================================
+       FILTER BY NOTE
+    ========================================= */
+
+    function filterByNote(name) {
+
+      activeNote = name;
+
+      $("#productSearch").val("");
+
+      $("#categoryFilter").val("all");
+
+      $(".filter-btn").removeClass("active");
+
+      $(".filter-btn").filter(function() {
+
+        return $(this).data("note") === name;
+
+      }).addClass("active");
+
+      closeAllPanels();
+
+      renderProducts();
+
+      document.querySelector("#shop")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+    }
+
+    /* =========================================
+       MODAL FUNCTIONS
+    ========================================= */
+
+    function openModal(selector) {
+
+      $(".modal").hide();
+
+      $("#cartDrawer").removeClass("open");
+
+      $("#overlay").fadeIn(200);
+
+      $(selector).fadeIn(200);
+
+      $("body").addClass("modal-open");
+    }
+
+    function openCart() {
+
+      $(".modal").hide();
+
+      $("#overlay").fadeIn(200);
+
+      $("#cartDrawer").addClass("open");
+
+      $("body").addClass("modal-open");
+    }
+
+    function closeAllPanels() {
+
+      $(".modal").fadeOut(150);
+
+      $("#overlay").fadeOut(150);
+
+      $("#cartDrawer").removeClass("open");
+
+      $("body").removeClass("modal-open");
+    }
+
+    /* =========================================
+       TOAST NOTIFICATIONS
+    ========================================= */
+
+    let toastTimer;
+
+    function showToast(message) {
+
+      clearTimeout(toastTimer);
+
+      $("#toast")
+        .stop(true, true)
+        .text(message)
+        .fadeIn(200);
+
+      toastTimer = setTimeout(() => {
+
+        $("#toast").fadeOut(300);
+
+      }, 2500);
+    }
+
+    /* =========================================
+       COUNTDOWN TIMER
+       Demo offer lasts seven days.
+    ========================================= */
+
+    const offerDeadline =
+      Date.now() + 7 * 24 * 60 * 60 * 1000;
+
+    function updateCountdown() {
+
+      const remaining = Math.max(
+        0,
+        offerDeadline - Date.now()
+      );
+
+      const days = Math.floor(
+        remaining / 86400000
+      );
+
+      const hours = Math.floor(
+        remaining / 3600000
+      ) % 24;
+
+      const minutes = Math.floor(
+        remaining / 60000
+      ) % 60;
+
+      const seconds = Math.floor(
+        remaining / 1000
+      ) % 60;
+
+      $("#days").text(
+        String(days).padStart(2, "0")
+      );
+
+      $("#hours").text(
+        String(hours).padStart(2, "0")
+      );
+
+      $("#minutes").text(
+        String(minutes).padStart(2, "0")
+      );
+
+      $("#seconds").text(
+        String(seconds).padStart(2, "0")
+      );
+    }
+
+    /* =========================================
+       CHECKOUT PAYMENT
+    ========================================= */
+
+    function updatePaymentMessage() {
+
+      const messages = {
+
+        "Cash on Delivery":
+          "Contact the seller to confirm cash-on-delivery availability.",
+
+        "eSewa":
+          "Confirm the seller's verified eSewa account before transferring money.",
+
+        "Khalti":
+          "Confirm the seller's verified Khalti account before transferring money."
+      };
+
+      $("#paymentMessage").text(
+        messages[selectedPayment]
+      );
+    }
+
+    /* =========================================
+       JQUERY EVENTS
+    ========================================= */
+
+    $(document).ready(function() {
+
+      renderNoteFilters();
+
+      renderNotes();
+
+      renderProducts();
+
+      renderCart();
+
+      renderWishlist();
+
+      updateCountdown();
+
+      updatePaymentMessage();
+
+      $("#year").text(
+        new Date().getFullYear()
+      );
+
+      setInterval(
+        updateCountdown,
+        1000
+      );
+
+      /* Search */
+
+      $("#productSearch").on(
+        "input",
+        renderProducts
+      );
+
+      /* Category filter */
+
+      $("#categoryFilter").on(
+        "change",
+        renderProducts
+      );
+
+      /* Sorting */
+
+      $("#sortProducts").on(
+        "change",
+        renderProducts
+      );
+
+      /* Fragrance filters */
+
+      $(document).on(
+        "click",
+        ".filter-btn",
+        function() {
+
+          $(".filter-btn")
+            .removeClass("active");
+
+          $(this).addClass("active");
+
+          activeNote =
+            $(this).data("note");
+
+          renderProducts();
+        }
+      );
+
+      /* Open cart */
+
+      $("#cartOpen").on(
+        "click",
+        openCart
+      );
+
+      /* Close cart */
+
+      $("#cartClose").on(
+        "click",
+        closeAllPanels
+      );
+
+      /* Open wishlist */
+
+      $("#wishlistOpen").on(
+        "click",
+        function() {
+
+          renderWishlist();
+
+          openModal("#wishlistModal");
+        }
+      );
+
+      /* Close modal */
+
+      $(".modal-close").on(
+        "click",
+        closeAllPanels
+      );
+
+      /* Close overlay */
+
+      $("#overlay").on(
+        "click",
+        closeAllPanels
+      );
+
+      /* Escape key */
+
+      $(document).on(
+        "keydown",
+        function(event) {
+
+          if (event.key === "Escape") {
+
+            closeAllPanels();
+          }
+        }
+      );
+
+      /* Mobile menu */
+
+      $("#menuToggle").on(
+        "click",
+        function() {
+
+          $("#navLinks")
+            .toggleClass("open");
+        }
+      );
+
+      /* Close mobile navigation */
+
+      $(".nav-links a").on(
+        "click",
+        function() {
+
+          $("#navLinks")
+            .removeClass("open");
+        }
+      );
+
+      /* FAQ accordion */
+
+      $(".faq-question").on(
+        "click",
+        function() {
+
+          const answer =
+            $(this).next(".faq-answer");
+
+          const isOpen =
+            answer.is(":visible");
+
+          $(".faq-answer").slideUp(200);
+
+          $(".faq-question span").text("+");
+
+          if (!isOpen) {
+
+            answer.slideDown(200);
+
+            $(this).find("span").text("−");
+          }
+        }
+      );
+
+      /* Newsletter */
+
+      $("#newsletterForm").on(
+        "submit",
+        function(event) {
+
+          event.preventDefault();
+
+          const email =
+            $(this).find("input").val();
+
+          localStorage.setItem(
+            "armeNewsletterEmail",
+            email
+          );
+
+          showToast(
+            "Thank you for subscribing!"
+          );
+
+          this.reset();
+        }
+      );
+
+      /* Payment selection */
+
+      $(".payment-option").on(
+        "click",
+        function() {
+
+          $(".payment-option")
+            .removeClass("active");
+
+          $(this).addClass("active");
+
+          selectedPayment =
+            $(this).data("payment");
+
+          updatePaymentMessage();
+        }
+      );
+
+      /* Open checkout */
+
+      $("#checkoutBtn").on(
+        "click",
+        function() {
+
+          if (!cart.length) {
+
+            showToast(
+              "Your shopping bag is empty."
+            );
+
+            return;
+          }
+
+          openModal("#checkoutModal");
+        }
+      );
+
+      /* Checkout form */
+
+      $("#checkoutForm").on(
+        "submit",
+        function(event) {
+
+          event.preventDefault();
+
+          const name =
+            $("#customerName").val();
+
+          const phone =
+            $("#customerPhone").val();
+
+          const address =
+            $("#customerAddress").val();
+
+          const orderLines = cart.map(item => {
+
+            const product = products.find(
+              p => p.id === item.id
+            );
+
+            return (
+              product.name +
+              " x " +
+              item.quantity +
+              " - " +
+              formatNPR(
+                product.price * item.quantity
+              )
+            );
+
+          }).join("\n");
+
+          const message =
+
+            "ARMÉ PARFUM - NEW ORDER\n\n" +
+
+            "Customer: " + name + "\n" +
+
+            "Phone: " + phone + "\n" +
+
+            "Address: " + address + "\n\n" +
+
+            "Products:\n" + orderLines + "\n\n" +
+
+            "Total: " +
+            formatNPR(getCartTotal()) + "\n" +
+
+            "Payment Method: " +
+            selectedPayment + "\n\n" +
+
+            "Please confirm this order and delivery charges.";
+
+          const whatsappURL =
+
+            "https://wa.me/9779812345678?text=" +
+
+            encodeURIComponent(message);
+
+          window.open(
+            whatsappURL,
+            "_blank",
+            "noopener,noreferrer"
+          );
+
+          showToast(
+            "Continue on WhatsApp to confirm your order."
+          );
+        }
+      );
+
+      /* Back to top */
+
+      $(window).on(
+        "scroll",
+        function() {
+
+          if ($(this).scrollTop() > 400) {
+
+            $("#backToTop").fadeIn();
+
+          } else {
+
+            $("#backToTop").fadeOut();
+          }
+        }
+      );
+
+      $("#backToTop").on(
+        "click",
+        function() {
+
+          $("html, body").animate({
+
+            scrollTop: 0
+
+          }, 500);
+        }
+      );
+
+    });
+
+    /* =========================================
+       END OF ARMÉ PARFUM APPLICATION
+    ========================================= */
+
+  </script>
+
+</body>
+</html>
