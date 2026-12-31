@@ -1,2 +1,2 @@
-# ARMÉ PARFUM-PARFUM
+# ARMÉ PARFUM
 Wear the emotion
